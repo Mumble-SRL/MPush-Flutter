@@ -39,6 +39,9 @@ public class SwiftMpushPlugin: NSObject, FlutterPlugin {
             removeCustomReplacements(result)
         } else if (call.method == "get_custom_replacements") {
             getCustomReplacements(result)
+        } else if call.method == "current_token" {
+            // APNs only issues the token through registration, see requestToken
+            result(nil)
         } else if (call.method == "get_notification_permission_status") {
             getNotificationPermissionStatus(result)
         }

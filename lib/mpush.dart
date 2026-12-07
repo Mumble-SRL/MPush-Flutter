@@ -152,6 +152,18 @@ class MPush {
       rethrow;
     }
   }
+  /// Returns the current push token without asking for the notification
+  /// permission and without calling [onToken]: unlike [requestToken], it
+  /// returns the token even when notifications are denied, so that a denied
+  /// permission can be reported to other push providers.
+  ///
+  /// Android only: returns null on iOS, where the token is only issued by
+  /// [requestToken].
+  static Future<String?> currentToken() async {
+    dynamic result = await _channel.invokeMethod('current_token');
+    return result is String ? result : null;
+  }
+
   //region APIs
 
   /// Register a device token.

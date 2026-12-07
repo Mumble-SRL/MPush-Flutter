@@ -1,3 +1,9 @@
+## 2.3.0
+
+* Android: `MPushFirebaseMessagingService` is open, so apps can subclass it to handle pushes from other providers
+* Android: `firebase-messaging` is exposed as an `api` dependency, for those subclasses
+* Added `MPush.currentToken()`, returning the Android push token without asking for the notification permission
+
 ## 2.2.0
 
 * Added Swift Package Manager support for iOS, alongside the existing CocoaPods support

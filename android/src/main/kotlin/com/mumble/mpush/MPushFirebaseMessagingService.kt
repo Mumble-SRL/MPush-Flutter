@@ -17,7 +17,12 @@ import kotlin.random.Random
 import java.io.File
 import java.util.Locale
 
-class MPushFirebaseMessagingService : FirebaseMessagingService() {
+/**
+ * Open so that apps receiving pushes from other providers too (whose payloads
+ * MPush can't display) can subclass it, handle those messages and call super
+ * for the MPush ones. Only one service can receive `MESSAGING_EVENT`.
+ */
+open class MPushFirebaseMessagingService : FirebaseMessagingService() {
 
     val ACTION_CLICKED_NOTIFICATION = "mpush_clicked_notification"
 

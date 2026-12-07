@@ -101,6 +101,8 @@ class MpushPlugin : FlutterPlugin, PluginRegistry.NewIntentListener,
         when (call.method) {
             "requestToken" -> requestFirebaseToken(result)
 
+            "current_token" -> currentFirebaseToken(result)
+
             "configure" -> {
                 setConfiguration(result, call.arguments as Map<String, Any>)
             }
@@ -225,6 +227,15 @@ class MpushPlugin : FlutterPlugin, PluginRegistry.NewIntentListener,
         } else {
             callFirebaseForToken()
             result.success(true)
+        }
+    }
+
+    // Returns the token without asking for the notification permission and
+    // without the onToken callback: the token exists whether or not
+    // notifications can be shown.
+    private fun currentFirebaseToken(result: Result) {
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            result.success(if (task.isSuccessful) task.result else null)
         }
     }
 
